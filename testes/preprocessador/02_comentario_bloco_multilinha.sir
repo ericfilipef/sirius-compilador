@@ -1,0 +1,7 @@
+programa p {
+    /* comentario
+       de varias
+       linhas */
+    inteiro x;
+    /* outro */ inteiro y;
+}

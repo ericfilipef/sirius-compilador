@@ -1,0 +1,8 @@
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  1    1  TK_IDENTIFICADOR   identificador        a
+  1    7  TK_IDENTIFICADOR   identificador        b
+  1    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 3 tokens | 0 erros lexicos
+Palavras reservadas: 0 | Identificadores: 2 | Numeros: 0 | Textos: 0 | Operadores: 0 | Delimitadores: 0 | Erros: 0

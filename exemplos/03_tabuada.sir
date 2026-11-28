@@ -1,0 +1,14 @@
+// Tabuada de um numero de 1 a 10
+programa tabuada {
+    inteiro n, i;
+
+    escreva("Digite um numero: ");
+    leia(n);
+    i = 1;
+
+    /* repete enquanto i nao passar de 10 */
+    enquanto (i <= 10) {
+        escreva(n, " x ", i, " = ", n * i);
+        i = i + 1;
+    }
+}

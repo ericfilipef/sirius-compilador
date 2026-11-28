@@ -1,0 +1,12 @@
+[ERRO LEXICO] linha 1, coluna 10: caractere invalido 'é'
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  1    1  TK_INTEIRO         palavra reservada    inteiro
+  1    9  TK_IDENTIFICADOR   identificador        m
+  1   10  TK_ERRO            erro                 é
+  1   11  TK_IDENTIFICADOR   identificador        dia
+  1   14  TK_PONTO_VIRGULA   delimitador          ;
+  1    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 6 tokens | 1 erros lexicos
+Palavras reservadas: 1 | Identificadores: 2 | Numeros: 0 | Textos: 0 | Operadores: 0 | Delimitadores: 1 | Erros: 1

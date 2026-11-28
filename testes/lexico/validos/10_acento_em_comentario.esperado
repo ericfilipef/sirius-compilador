@@ -1,0 +1,18 @@
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  1    1  TK_PROGRAMA        palavra reservada    programa
+  1   10  TK_IDENTIFICADOR   identificador        p
+  1   12  TK_ABRE_CHAVE      delimitador          {
+  2   25  TK_IDENTIFICADOR   identificador        x
+  2   27  TK_ATRIB           atribuicao           =
+  2   29  TK_NUM_INTEIRO     numero inteiro       1
+  2   30  TK_PONTO_VIRGULA   delimitador          ;
+  3    5  TK_IDENTIFICADOR   identificador        y
+  3    7  TK_ATRIB           atribuicao           =
+  3    9  TK_NUM_INTEIRO     numero inteiro       2
+  3   10  TK_PONTO_VIRGULA   delimitador          ;
+  4    1  TK_FECHA_CHAVE     delimitador          }
+  4    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 13 tokens | 0 erros lexicos
+Palavras reservadas: 1 | Identificadores: 3 | Numeros: 2 | Textos: 0 | Operadores: 2 | Delimitadores: 4 | Erros: 0

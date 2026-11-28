@@ -1,0 +1,19 @@
+CC=gcc
+CFLAGS=-Wall -Wextra -std=c99 -g
+SRC=$(wildcard src/*.c)
+
+sirius.exe: $(SRC) $(wildcard src/*.h)
+	$(CC) $(CFLAGS) -o $@ $(SRC)
+
+teste: sirius.exe
+	powershell -ExecutionPolicy Bypass -File scripts/testar.ps1
+
+teste-pre: sirius.exe
+	powershell -ExecutionPolicy Bypass -File scripts/testar.ps1 -Suite preprocessador
+
+teste-lexico: sirius.exe
+	powershell -ExecutionPolicy Bypass -File scripts/testar.ps1 -Suite lexico
+
+clean:
+	-cmd /c "del /Q sirius.exe *.o 2>nul"
+#	se tiver o sh do MSYS2 no PATH, tambem funciona: rm -f sirius.exe *.o

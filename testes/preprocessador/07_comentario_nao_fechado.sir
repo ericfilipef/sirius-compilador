@@ -1,0 +1,5 @@
+programa p {
+    inteiro x;
+    /* este comentario
+       nunca fecha
+}

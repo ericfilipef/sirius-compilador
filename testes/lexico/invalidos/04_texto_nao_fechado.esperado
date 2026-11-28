@@ -1,0 +1,10 @@
+[ERRO LEXICO] linha 1, coluna 9: texto nao fechado
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  1    1  TK_ESCREVA         palavra reservada    escreva
+  1    8  TK_ABRE_PAR        delimitador          (
+  1    9  TK_ERRO            erro                 ola);
+  1    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 4 tokens | 1 erros lexicos
+Palavras reservadas: 1 | Identificadores: 0 | Numeros: 0 | Textos: 0 | Operadores: 0 | Delimitadores: 1 | Erros: 1

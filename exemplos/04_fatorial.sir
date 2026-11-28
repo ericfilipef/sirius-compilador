@@ -1,0 +1,16 @@
+// Calcula o fatorial de n
+programa fatorial {
+    inteiro n, resultado;
+
+    escreva("Digite n: ");
+    leia(n);
+    resultado = 1;
+
+    /* multiplica resultado por n, n-1, ..., 2 */
+    enquanto (n > 1) {
+        resultado = resultado * n;
+        n = n - 1;
+    }
+
+    escreva("Fatorial = ", resultado);
+}

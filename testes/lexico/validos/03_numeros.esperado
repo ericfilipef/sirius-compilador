@@ -1,0 +1,18 @@
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  1    1  TK_NUM_INTEIRO     numero inteiro       0
+  1    3  TK_NUM_INTEIRO     numero inteiro       42
+  1    6  TK_NUM_REAL        numero real          3.14
+  1   11  TK_NUM_REAL        numero real          10.0
+  2    1  TK_MENOS           operador aritmetico  -
+  2    2  TK_NUM_INTEIRO     numero inteiro       5
+  3    1  TK_IDENTIFICADOR   identificador        x
+  3    3  TK_ATRIB           atribuicao           =
+  3    5  TK_NUM_INTEIRO     numero inteiro       7
+  3    7  TK_MENOS           operador aritmetico  -
+  3    9  TK_NUM_INTEIRO     numero inteiro       5
+  3   10  TK_PONTO_VIRGULA   delimitador          ;
+  3    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 13 tokens | 0 erros lexicos
+Palavras reservadas: 0 | Identificadores: 1 | Numeros: 7 | Textos: 0 | Operadores: 3 | Delimitadores: 1 | Erros: 0

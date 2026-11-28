@@ -1,0 +1,21 @@
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  2    1  TK_ESCREVA         palavra reservada    escreva
+  2    8  TK_ABRE_PAR        delimitador          (
+  2    9  TK_TEXTO           texto                // nao e comentario
+  2   30  TK_FECHA_PAR       delimitador          )
+  2   31  TK_PONTO_VIRGULA   delimitador          ;
+  3    1  TK_ESCREVA         palavra reservada    escreva
+  3    8  TK_ABRE_PAR        delimitador          (
+  3    9  TK_TEXTO           texto                /* nem isto */
+  3   25  TK_FECHA_PAR       delimitador          )
+  3   26  TK_PONTO_VIRGULA   delimitador          ;
+  7    1  TK_ESCREVA         palavra reservada    escreva
+  7    8  TK_ABRE_PAR        delimitador          (
+  7    9  TK_TEXTO           texto                
+  7   11  TK_FECHA_PAR       delimitador          )
+  7   12  TK_PONTO_VIRGULA   delimitador          ;
+  7    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 16 tokens | 0 erros lexicos
+Palavras reservadas: 3 | Identificadores: 0 | Numeros: 0 | Textos: 3 | Operadores: 0 | Delimitadores: 9 | Erros: 0

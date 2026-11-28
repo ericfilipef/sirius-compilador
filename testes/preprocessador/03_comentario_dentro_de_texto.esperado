@@ -1,0 +1,6 @@
+=== CODIGO PRE-PROCESSADO ===
+  1 | programa p {
+  2 | escreva("// isto e texto");
+  3 | escreva("/* tambem */");
+  4 | escreva("a");
+  5 | }

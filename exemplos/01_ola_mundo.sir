@@ -1,0 +1,5 @@
+// Primeiro programa em Sirius
+programa ola_mundo {
+    /* imprime uma mensagem na tela */
+    escreva("Ola, mundo!");
+}

@@ -1,0 +1,4 @@
+// comentario inteiro na linha
+programa p { // depois do codigo
+    inteiro x; // declara x
+}

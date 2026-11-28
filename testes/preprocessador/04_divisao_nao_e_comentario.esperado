@@ -1,0 +1,6 @@
+=== CODIGO PRE-PROCESSADO ===
+  1 | programa p {
+  2 | c = a/b;
+  3 | d = a / b;
+  4 | e = a/ b;
+  5 | }

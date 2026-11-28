@@ -1,0 +1,64 @@
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  2    1  TK_PROGRAMA        palavra reservada    programa
+  2   10  TK_IDENTIFICADOR   identificador        media_aluno
+  2   22  TK_ABRE_CHAVE      delimitador          {
+  3    5  TK_REAL            palavra reservada    real
+  3   10  TK_IDENTIFICADOR   identificador        nota1
+  3   15  TK_PONTO_VIRGULA   delimitador          ;
+  4    5  TK_REAL            palavra reservada    real
+  4   10  TK_IDENTIFICADOR   identificador        nota2
+  4   15  TK_PONTO_VIRGULA   delimitador          ;
+  5    5  TK_REAL            palavra reservada    real
+  5   10  TK_IDENTIFICADOR   identificador        media
+  5   15  TK_PONTO_VIRGULA   delimitador          ;
+  7    5  TK_LEIA            palavra reservada    leia
+  7    9  TK_ABRE_PAR        delimitador          (
+  7   10  TK_IDENTIFICADOR   identificador        nota1
+  7   15  TK_FECHA_PAR       delimitador          )
+  7   16  TK_PONTO_VIRGULA   delimitador          ;
+  8    5  TK_LEIA            palavra reservada    leia
+  8    9  TK_ABRE_PAR        delimitador          (
+  8   10  TK_IDENTIFICADOR   identificador        nota2
+  8   15  TK_FECHA_PAR       delimitador          )
+  8   16  TK_PONTO_VIRGULA   delimitador          ;
+  9    5  TK_IDENTIFICADOR   identificador        media
+  9   11  TK_ATRIB           atribuicao           =
+  9   13  TK_ABRE_PAR        delimitador          (
+  9   14  TK_IDENTIFICADOR   identificador        nota1
+  9   20  TK_MAIS            operador aritmetico  +
+  9   22  TK_IDENTIFICADOR   identificador        nota2
+  9   27  TK_FECHA_PAR       delimitador          )
+  9   29  TK_DIV             operador aritmetico  /
+  9   31  TK_NUM_INTEIRO     numero inteiro       2
+  9   32  TK_PONTO_VIRGULA   delimitador          ;
+ 11    5  TK_SE              palavra reservada    se
+ 11    8  TK_ABRE_PAR        delimitador          (
+ 11    9  TK_IDENTIFICADOR   identificador        media
+ 11   15  TK_MAIOR_IGUAL     operador relacional  >=
+ 11   18  TK_NUM_REAL        numero real          6.0
+ 11   21  TK_FECHA_PAR       delimitador          )
+ 11   23  TK_ABRE_CHAVE      delimitador          {
+ 12    9  TK_ESCREVA         palavra reservada    escreva
+ 12   16  TK_ABRE_PAR        delimitador          (
+ 12   17  TK_TEXTO           texto                Aprovado com media 
+ 12   38  TK_VIRGULA         delimitador          ,
+ 12   40  TK_IDENTIFICADOR   identificador        media
+ 12   45  TK_FECHA_PAR       delimitador          )
+ 12   46  TK_PONTO_VIRGULA   delimitador          ;
+ 13    5  TK_FECHA_CHAVE     delimitador          }
+ 13    7  TK_SENAO           palavra reservada    senao
+ 13   13  TK_ABRE_CHAVE      delimitador          {
+ 14    9  TK_ESCREVA         palavra reservada    escreva
+ 14   16  TK_ABRE_PAR        delimitador          (
+ 14   17  TK_TEXTO           texto                Reprovado com media 
+ 14   39  TK_VIRGULA         delimitador          ,
+ 14   41  TK_IDENTIFICADOR   identificador        media
+ 14   46  TK_FECHA_PAR       delimitador          )
+ 14   47  TK_PONTO_VIRGULA   delimitador          ;
+ 15    5  TK_FECHA_CHAVE     delimitador          }
+ 16    1  TK_FECHA_CHAVE     delimitador          }
+ 16    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 59 tokens | 0 erros lexicos
+Palavras reservadas: 10 | Identificadores: 12 | Numeros: 2 | Textos: 2 | Operadores: 4 | Delimitadores: 28 | Erros: 0

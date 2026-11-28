@@ -1,0 +1,16 @@
+// Calcula a média de duas notas
+programa media_aluno {
+    real nota1;
+    real nota2;
+    real media; /* resultado */
+
+    leia(nota1);
+    leia(nota2);
+    media = (nota1 + nota2) / 2;
+
+    se (media >= 6.0) {
+        escreva("Aprovado com media ", media);
+    } senao {
+        escreva("Reprovado com media ", media);
+    }
+}

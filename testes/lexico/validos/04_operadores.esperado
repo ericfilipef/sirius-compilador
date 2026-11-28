@@ -1,0 +1,45 @@
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  1    1  TK_MAIS            operador aritmetico  +
+  1    3  TK_MENOS           operador aritmetico  -
+  1    5  TK_MULT            operador aritmetico  *
+  1    7  TK_DIV             operador aritmetico  /
+  1    9  TK_MOD             operador aritmetico  %
+  2    1  TK_ATRIB           atribuicao           =
+  2    3  TK_IGUAL           operador relacional  ==
+  2    6  TK_DIFERENTE       operador relacional  !=
+  2    9  TK_MENOR           operador relacional  <
+  2   11  TK_MENOR_IGUAL     operador relacional  <=
+  2   14  TK_MAIOR           operador relacional  >
+  2   16  TK_MAIOR_IGUAL     operador relacional  >=
+  3    1  TK_PONTO_VIRGULA   delimitador          ;
+  3    3  TK_VIRGULA         delimitador          ,
+  3    5  TK_ABRE_PAR        delimitador          (
+  3    7  TK_FECHA_PAR       delimitador          )
+  3    9  TK_ABRE_CHAVE      delimitador          {
+  3   11  TK_FECHA_CHAVE     delimitador          }
+  4    1  TK_IDENTIFICADOR   identificador        a
+  4    2  TK_MENOR_IGUAL     operador relacional  <=
+  4    4  TK_IDENTIFICADOR   identificador        b
+  4    6  TK_IDENTIFICADOR   identificador        a
+  4    7  TK_MENOR           operador relacional  <
+  4    8  TK_IDENTIFICADOR   identificador        b
+  4   10  TK_IDENTIFICADOR   identificador        a
+  4   11  TK_ATRIB           atribuicao           =
+  4   12  TK_IDENTIFICADOR   identificador        b
+  4   14  TK_IDENTIFICADOR   identificador        a
+  4   15  TK_IGUAL           operador relacional  ==
+  4   17  TK_IDENTIFICADOR   identificador        b
+  4   19  TK_IDENTIFICADOR   identificador        a
+  4   20  TK_MAIOR_IGUAL     operador relacional  >=
+  4   22  TK_IDENTIFICADOR   identificador        b
+  4   24  TK_IDENTIFICADOR   identificador        a
+  4   25  TK_MAIOR           operador relacional  >
+  4   26  TK_IDENTIFICADOR   identificador        b
+  4   28  TK_IDENTIFICADOR   identificador        a
+  4   29  TK_DIFERENTE       operador relacional  !=
+  4   31  TK_IDENTIFICADOR   identificador        b
+  4    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 40 tokens | 0 erros lexicos
+Palavras reservadas: 0 | Identificadores: 14 | Numeros: 0 | Textos: 0 | Operadores: 19 | Delimitadores: 6 | Erros: 0

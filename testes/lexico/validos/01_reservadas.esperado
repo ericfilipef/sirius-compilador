@@ -1,0 +1,16 @@
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  1    1  TK_PROGRAMA        palavra reservada    programa
+  1   10  TK_INTEIRO         palavra reservada    inteiro
+  1   18  TK_REAL            palavra reservada    real
+  2    1  TK_SE              palavra reservada    se
+  2    4  TK_SENAO           palavra reservada    senao
+  2   10  TK_ENQUANTO        palavra reservada    enquanto
+  3    1  TK_LEIA            palavra reservada    leia
+  3    6  TK_ESCREVA         palavra reservada    escreva
+  3   14  TK_E               palavra reservada    e
+  3   16  TK_OU              palavra reservada    ou
+  3    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 11 tokens | 0 erros lexicos
+Palavras reservadas: 10 | Identificadores: 0 | Numeros: 0 | Textos: 0 | Operadores: 0 | Delimitadores: 0 | Erros: 0

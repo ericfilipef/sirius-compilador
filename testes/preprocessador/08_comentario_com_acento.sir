@@ -1,0 +1,5 @@
+programa p {
+    /* média é ótima */ x = 1;
+    // ação rápida
+    y = 2; // não é ruído
+}

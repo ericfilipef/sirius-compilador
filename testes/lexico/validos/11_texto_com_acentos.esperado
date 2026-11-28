@@ -1,0 +1,11 @@
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  1    1  TK_ESCREVA         palavra reservada    escreva
+  1    8  TK_ABRE_PAR        delimitador          (
+  1    9  TK_TEXTO           texto                ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+  1  266  TK_FECHA_PAR       delimitador          )
+  1  267  TK_PONTO_VIRGULA   delimitador          ;
+  1    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 6 tokens | 0 erros lexicos
+Palavras reservadas: 1 | Identificadores: 0 | Numeros: 0 | Textos: 1 | Operadores: 0 | Delimitadores: 3 | Erros: 0

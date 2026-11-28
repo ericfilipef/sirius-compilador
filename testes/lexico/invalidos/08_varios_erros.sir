@@ -1,0 +1,6 @@
+programa p {
+    inteiro x;
+    x = 1 @ 2;
+    escreva("ola);
+    y = 3.4.5;
+}

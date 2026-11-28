@@ -1,0 +1,14 @@
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  1    1  TK_IDENTIFICADOR   identificador        x
+  1    3  TK_IDENTIFICADOR   identificador        _temp
+  1    9  TK_IDENTIFICADOR   identificador        nota1
+  1   15  TK_IDENTIFICADOR   identificador        Media
+  1   21  TK_IDENTIFICADOR   identificador        media
+  1   27  TK_IDENTIFICADOR   identificador        senaoX
+  1   34  TK_IDENTIFICADOR   identificador        _
+  1   36  TK_IDENTIFICADOR   identificador        a_b_2
+  1    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 9 tokens | 0 erros lexicos
+Palavras reservadas: 0 | Identificadores: 8 | Numeros: 0 | Textos: 0 | Operadores: 0 | Delimitadores: 0 | Erros: 0

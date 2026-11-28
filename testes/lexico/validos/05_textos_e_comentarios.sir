@@ -1,0 +1,7 @@
+// comentario de linha
+escreva("// nao e comentario");
+escreva("/* nem isto */"); /* este sim */
+/* bloco
+   de varias
+   linhas */
+escreva("");

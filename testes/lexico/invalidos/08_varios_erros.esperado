@@ -1,0 +1,29 @@
+[ERRO LEXICO] linha 3, coluna 11: caractere invalido '@'
+[ERRO LEXICO] linha 4, coluna 13: texto nao fechado
+[ERRO LEXICO] linha 5, coluna 9: numero mal formado '3.4.5'
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  1    1  TK_PROGRAMA        palavra reservada    programa
+  1   10  TK_IDENTIFICADOR   identificador        p
+  1   12  TK_ABRE_CHAVE      delimitador          {
+  2    5  TK_INTEIRO         palavra reservada    inteiro
+  2   13  TK_IDENTIFICADOR   identificador        x
+  2   14  TK_PONTO_VIRGULA   delimitador          ;
+  3    5  TK_IDENTIFICADOR   identificador        x
+  3    7  TK_ATRIB           atribuicao           =
+  3    9  TK_NUM_INTEIRO     numero inteiro       1
+  3   11  TK_ERRO            erro                 @
+  3   13  TK_NUM_INTEIRO     numero inteiro       2
+  3   14  TK_PONTO_VIRGULA   delimitador          ;
+  4    5  TK_ESCREVA         palavra reservada    escreva
+  4   12  TK_ABRE_PAR        delimitador          (
+  4   13  TK_ERRO            erro                 ola);
+  5    5  TK_IDENTIFICADOR   identificador        y
+  5    7  TK_ATRIB           atribuicao           =
+  5    9  TK_ERRO            erro                 3.4.5
+  5   14  TK_PONTO_VIRGULA   delimitador          ;
+  6    1  TK_FECHA_CHAVE     delimitador          }
+  6    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 21 tokens | 3 erros lexicos
+Palavras reservadas: 3 | Identificadores: 4 | Numeros: 2 | Textos: 0 | Operadores: 2 | Delimitadores: 6 | Erros: 3

@@ -1,0 +1,6 @@
+=== CODIGO PRE-PROCESSADO ===
+  1 | programa p {
+  2 | inteiro x;
+  5 | x = 1 + 2;
+  6 | escreva("a   b");
+  7 | }

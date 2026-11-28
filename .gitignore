@@ -1,0 +1,8 @@
+sirius.exe
+*.o
+build/
+PLANO_*.md
+.claude/
+CLAUDE.md
+/Trabalho Final - Compiladores _ AED.pdf
+Guia_*.pdf

@@ -1,0 +1,13 @@
+[ERRO LEXICO] linha 1, coluna 8: caractere invalido '@'
+=== LISTA DE TOKENS ===
+LIN  COL  TOKEN              CATEGORIA            LEXEMA
+  1    1  TK_IDENTIFICADOR   identificador        x
+  1    3  TK_ATRIB           atribuicao           =
+  1    5  TK_NUM_INTEIRO     numero inteiro       10
+  1    8  TK_ERRO            erro                 @
+  1   10  TK_NUM_INTEIRO     numero inteiro       2
+  1   11  TK_PONTO_VIRGULA   delimitador          ;
+  1    1  TK_FIM_ARQUIVO     fim                  EOF
+------------------------------------------------------------
+Total: 7 tokens | 1 erros lexicos
+Palavras reservadas: 0 | Identificadores: 1 | Numeros: 2 | Textos: 0 | Operadores: 1 | Delimitadores: 1 | Erros: 1

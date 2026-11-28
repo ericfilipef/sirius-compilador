@@ -1,0 +1,5 @@
+programa p {
+    escreva("// isto e texto");
+    escreva("/* tambem */");
+    escreva("a"); // este sim e comentario
+}

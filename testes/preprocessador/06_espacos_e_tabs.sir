@@ -1,0 +1,7 @@
+programa     p    {
+		inteiro	x;
+
+
+	x   =    1   +	2;
+    escreva("a   b");
+}
