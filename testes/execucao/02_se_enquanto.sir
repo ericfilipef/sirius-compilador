@@ -1,0 +1,15 @@
+// soma os pares de 1 a 10
+programa pares {
+    inteiro i, soma;
+    i = 1;
+    soma = 0;
+    enquanto (i <= 10) {
+        se (i % 2 == 0) {
+            soma = soma + i;
+        } senao {
+            escreva(i, " e impar");
+        }
+        i = i + 1;
+    }
+    escreva("soma dos pares = ", soma);
+}

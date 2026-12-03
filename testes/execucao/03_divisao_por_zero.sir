@@ -1,0 +1,6 @@
+programa teste {
+    inteiro x, zero;
+    zero = 0;
+    x = 10 / zero;
+    escreva("nunca chega aqui");
+}

@@ -1,0 +1,13 @@
+programa aritmetica {
+    inteiro a, b;
+    real r;
+    a = 7;
+    b = 2;
+    r = 7.0;
+    escreva("a / b = ", a / b);
+    escreva("a % b = ", a % b);
+    escreva("r / b = ", r / b);
+    escreva("-a + 1 = ", -a + 1);
+    a = 9.9;
+    escreva("inteiro recebe 9.9: ", a);
+}

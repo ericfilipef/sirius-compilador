@@ -1,0 +1,5 @@
+// sem entrada (stdin vazio), o leia falha
+programa teste {
+    inteiro n;
+    leia(n);
+}
