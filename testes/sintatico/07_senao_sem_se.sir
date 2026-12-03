@@ -1,0 +1,7 @@
+programa teste {
+    inteiro x;
+    x = 1;
+    senao {
+        x = 2;
+    }
+}

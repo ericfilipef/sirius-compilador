@@ -1,6 +1,6 @@
 # Sirius
 
-Linguagem imperativa em português, com pré-processador e analisador léxico em C.
+Linguagem imperativa em português, com pré-processador, analisadores léxico, sintático e semântico e um interpretador, tudo em C.
 
 ## 1. Visão geral
 
@@ -96,7 +96,10 @@ sirius-compilador/
 │   ├── arquivo.c/.h        leitura do arquivo .sir
 │   ├── preprocessador.c/.h remoção de comentários
 │   ├── token.h             tipos de token (contrato)
-│   └── lexico.c/.h         analisador léxico
+│   ├── lexico.c/.h         analisador léxico
+│   ├── sintatico.c/.h      analisador sintático e árvore
+│   ├── semantico.c/.h      regras semânticas e tabela de símbolos
+│   └── interpretador.c/.h  execução do programa
 ├── exemplos/               programas válidos em Sirius
 ├── testes/                 cada teste: .sir, .esperado e .codigo
 │   ├── preprocessador/
@@ -104,29 +107,32 @@ sirius-compilador/
 │   │   ├── validos/
 │   │   └── invalidos/
 │   ├── sintatico/
-│   └── semantico/
+│   ├── semantico/
+│   └── execucao/
 ├── scripts/
-│   └── testar.ps1          roda os testes
+│   ├── testar.ps1          roda os testes (Windows)
+│   └── testar.sh           roda os testes (Linux/macOS)
 └── docs/
     └── automato.md         diagramas dos autômatos
 ```
 
 ### Compilação e execução
 
-Requisitos: `gcc` (MSYS2), `mingw32-make` e PowerShell.
+No Windows: `gcc` (MSYS2), `mingw32-make` e PowerShell. No Linux ou macOS: `gcc` e `make`.
 
 ```powershell
 chcp 65001                 # para os acentos aparecerem certos no terminal
 mingw32-make               # gera sirius.exe (meta: zero warnings)
 ```
 
-Sem o `make`: `gcc -Wall -Wextra -std=c99 -o sirius.exe src/arquivo.c src/main.c src/preprocessador.c src/lexico.c`.
+Sem o `make`: `gcc -Wall -Wextra -std=c99 -o sirius.exe src/*.c`.
 
 ```powershell
-.\sirius.exe exemplos\02_media.sir            # modo padrao: so mostra erros, se houver
+.\sirius.exe exemplos\02_media.sir            # modo padrao: analisa tudo e executa o programa
 .\sirius.exe exemplos\02_media.sir --pre      # codigo pre-processado (com no de linha original)
 .\sirius.exe exemplos\02_media.sir --tokens   # lista de tokens + resumo por categoria
-.\sirius.exe exemplos\02_media.sir --etapas   # as 3 etapas em sequencia (demonstracao)
+.\sirius.exe exemplos\02_media.sir --arvore   # arvore sintatica (para antes do semantico)
+.\sirius.exe exemplos\02_media.sir --etapas   # as 6 etapas em sequencia (demonstracao)
 ```
 
 | Código de saída | Significado |
@@ -134,11 +140,15 @@ Sem o `make`: `gcc -Wall -Wextra -std=c99 -o sirius.exe src/arquivo.c src/main.c
 | `0` | sem erros |
 | `1` | erro de arquivo ou de pré-processamento |
 | `2` | erro léxico |
-| `3` e `4` | reservados para o sintático e o semântico |
+| `3` | erro sintático |
+| `4` | erro semântico |
+| `5` | erro de execução (divisão por zero, leitura inválida) |
 
 Todas as mensagens de diagnóstico saem no **stdout**, na mesma ordem da lista de tokens. Só os erros de sistema (`Erro: nao foi possivel abrir '...'` e `Erro: memoria insuficiente`) vão para o **stderr**.
 
-Sem flag, o programa pré-processa e faz a análise léxica; havendo erro léxico, para com código 2. É desse ponto do `main.c` que partem o analisador sintático, o semântico e a execução.
+No Linux é igual, trocando `mingw32-make` por `make` e `.\sirius.exe` por `./sirius.exe`.
+
+Sem flag, o programa passa por todas as fases e, se nenhuma acusar erro, executa. Cada fase só roda se a anterior passou: erro léxico para com código 2, sintático com 3, semântico com 4.
 
 ## 3. Pré-processamento
 
@@ -243,7 +253,7 @@ Na mensagem de um texto longo, o lexema do `TK_ERRO` guarda só os 40 primeiros 
 
 ## 6. Exemplo de transformação
 
-Saída real do modo `--etapas` para um programa de 4 linhas:
+Saída real do modo `--etapas` para um programa de 4 linhas, até a etapa 3 (as etapas 4 a 6 estão nas seções 11 a 13):
 
 ```
 === ETAPA 1: CODIGO ORIGINAL ===
@@ -290,7 +300,11 @@ Os autômatos do pré-processador e do analisador léxico (Mermaid) estão em [`
 mingw32-make teste          # todas as suites
 mingw32-make teste-pre      # so o pre-processador
 mingw32-make teste-lexico   # so o lexico
+mingw32-make teste-sintatico
+mingw32-make teste-semantico
 ```
+
+No Linux: `make teste-linux` (roda todas as suítes com `scripts/testar.sh`, sem precisar de PowerShell).
 
 Cada teste tem três arquivos: `.sir` (entrada), `.esperado` (saída correta, conferida à mão) e `.codigo` (código de saída esperado). O script [`scripts/testar.ps1`](scripts/testar.ps1) compara a saída e o código. Os arquivos são UTF-8 sem BOM; a exceção é `lexico/validos/07_com_bom.sir`, que tem BOM de propósito.
 
@@ -299,13 +313,16 @@ Cada teste tem três arquivos: `.sir` (entrada), `.esperado` (saída correta, co
 | `testes/preprocessador/` (9) | `--pre` | comentário de linha e de bloco, numeração mantida, comentário dentro de texto, divisão, `a/*x*/b`, espaços e tabs, comentário não fechado (código 1), comentário com acento, byte nulo (código 1) |
 | `testes/lexico/validos/` (11) | `--tokens` | reservadas, identificadores (caixa, `senaoX`), números, operadores, textos e comentários, programa completo, BOM, identificador de 31 caracteres, comentário entre tokens, coluna certa após comentário com acento, texto com 255 caracteres acentuados |
 | `testes/lexico/invalidos/` (9) | `--tokens` | caractere inválido, símbolos, número mal formado, texto não fechado, comentário não fechado (código 1), identificador de 32, acento (um único erro), vários erros, texto longo |
+| `testes/sintatico/` (10) | `--arvore` | 2 válidos (programa vazio, precedência de operadores) e 8 inválidos: falta `;`, falta `}` no fim do arquivo, expressão incompleta, comando que começa com número, `senao` sem `se`, sem `programa`, `(` sem fechar, palavra reservada como nome |
+| `testes/semantico/` (5) | (nenhuma) | variável não declarada, declarada duas vezes, usada antes da declaração, vários erros juntos, e o mesmo programa do 01 corrigido, que executa |
+| `testes/execucao/` (4) | (nenhuma) | divisão inteira, `%`, real, menos unário, `se`/`enquanto`, divisão por zero (código 5), `leia` sem entrada (código 5) |
 | `exemplos/` (4) | `--tokens` | os 4 programas dão 0 erros léxicos e código 0 |
 
 Para criar os `.esperado` de testes novos: `powershell -File scripts\testar.ps1 -Gerar`. O `-Gerar` não sobrescreve arquivos que já existem e **congela o que o programa faz hoje**: confira cada `.esperado` à mão.
 
 ## 9. Contrato para o analisador sintático
 
-Esta seção é para quem implementa a próxima fase. Os arquivos [`src/token.h`](src/token.h) e [`src/lexico.h`](src/lexico.h) **não mudam** depois de entregues.
+Esta seção foi escrita antes do sintático existir, para combinar a interface entre as fases. Os arquivos [`src/token.h`](src/token.h) e [`src/lexico.h`](src/lexico.h) **não mudam** depois de entregues.
 
 ```c
 typedef struct {
@@ -341,38 +358,155 @@ Regras:
 - **Memória:** a lista é liberada com `liberar_tokens()`. O buffer do pré-processador e o do arquivo são liberados no `main`.
 - **Erros do léxico** já foram impressos no stdout quando `analisar_lexico` retorna; basta olhar `lista.erros`.
 
-Ligação no `main.c` (modo padrão, sem flag). O léxico e o código 2 já estão prontos; o sintático entra no ponto marcado pelo comentário:
+Ligação no `main.c` (modo padrão, sem flag):
 
 ```c
 ListaTokens lista = analisar_lexico(texto_pre);
-if (lista.erros > 0) {
-    codigo = 2;
-} else {
-    /* ponto de ligacao do analisador sintatico: analisar_sintatico(&lista) */
-}
+codigo = (lista.erros > 0) ? 2 : analisar_e_executar(&lista, 0, so_arvore);
 liberar_tokens(&lista);
 ```
 
-Formato de mensagem de erro para imitar no sintático e no semântico:
-
-```
-[ERRO LEXICO] linha 4, coluna 9: caractere invalido '@'
-```
-
-Códigos de saída: `3` para erro sintático e `4` para semântico.
+As mensagens do sintático e do semântico seguem o formato do léxico: `[ERRO X] linha L, coluna C: mensagem`.
 
 ## 10. Gramática (GLC)
 
-A preencher
+Terminais entre aspas simples ou com o nome do token (`ID` = `TK_IDENTIFICADOR`, `NUM_INTEIRO`, `NUM_REAL`, `TEXTO`). `*` é "zero ou mais vezes" e `?` é "opcional"; usei essa notação estendida porque cada repetição vira um `while` no código, e fica fácil comparar os dois.
+
+```
+programa    -> 'programa' ID '{' comandos '}' FIM_ARQUIVO
+comandos    -> comando comandos | ε
+comando     -> declaracao | atribuicao | leitura | escrita | condicional | repeticao
+
+declaracao  -> tipo ID (',' ID)* ';'
+tipo        -> 'inteiro' | 'real'
+atribuicao  -> ID '=' expressao ';'
+leitura     -> 'leia' '(' ID ')' ';'
+escrita     -> 'escreva' '(' item (',' item)* ')' ';'
+item        -> TEXTO | expressao
+condicional -> 'se' '(' expressao ')' bloco ('senao' bloco)?
+repeticao   -> 'enquanto' '(' expressao ')' bloco
+bloco       -> '{' comandos '}'
+
+expressao   -> conjuncao ('ou' conjuncao)*
+conjuncao   -> relacao ('e' relacao)*
+relacao     -> soma (oprel soma)?
+soma        -> termo (('+' | '-') termo)*
+termo       -> fator (('*' | '/' | '%') fator)*
+fator       -> NUM_INTEIRO | NUM_REAL | ID | '(' expressao ')' | '-' fator
+oprel       -> '==' | '!=' | '<' | '<=' | '>' | '>='
+```
+
+A precedência sai da própria gramática: quanto mais embaixo a regra, mais forte o operador. Do mais fraco para o mais forte: `ou`, `e`, relacionais, `+ -`, `* / %` e o menos unário. Por isso `1 + 2 * 3` dá 7 e `x > 0 e x < 10 ou x == 20` agrupa como `((x > 0) e (x < 10)) ou (x == 20)`.
+
+Algumas decisões:
+
+- `relacao` aceita no máximo um operador relacional. `a < b < c` dá erro sintático, já que comparar o resultado de uma comparação quase sempre é engano.
+- Condições e expressões aritméticas usam a mesma regra. Uma comparação vale 1 (verdadeiro) ou 0 (falso), como em C, então `x = a > b;` é válido.
+- O número negativo entra aqui, pelo `'-' fator`. O léxico entrega `-5` como dois tokens (seção 9) e quem junta é o sintático.
+- Declarações podem aparecer em qualquer ponto do bloco, não só no começo. A única exigência é vir antes do uso, e quem confere isso é o semântico.
+- Não existe `senao se`. Para encadear, coloque um `se` dentro do bloco do `senao`.
 
 ## 11. Análise sintática
 
-A preencher
+O analisador ([`src/sintatico.c`](src/sintatico.c)) é descendente recursivo: cada não-terminal da gramática virou uma função com o mesmo nome (`comando()`, `expressao()`, `termo()`...). Ele olha só o token atual para decidir a regra, então a gramática é LL(1). Os níveis de operador binário usam um laço `while`, que monta a árvore associativa à esquerda (`10 - 3 - 2` vira `(10 - 3) - 2`).
+
+O resultado é uma árvore sintática, que o semântico e o interpretador percorrem depois. Os nós guardam um ponteiro para o token de origem, e é dali que saem a linha e a coluna das mensagens de erro. Para ver a árvore:
+
+```
+$ ./sirius.exe testes/sintatico/02_precedencia.sir --arvore
+programa precedencia
+  declara inteiro x
+  atribui x
+    -
+      +
+        1
+        *
+          2
+          3
+      *
+        -
+          4
+          5
+        - (negativo)
+          6
+  se
+  ...
+```
+
+### Erros sintáticos
+
+O sintático para no primeiro erro e sai com código 3. Diferente do léxico, aqui não dá para continuar com segurança: depois de um `;` faltando, os tokens seguintes perdem o contexto e o que vem são erros em cascata, que só confundem. A mensagem diz o que era esperado e o que apareceu:
+
+```
+[ERRO SINTATICO] linha 4, coluna 5: esperado ';', encontrado 'escreva'
+```
+
+| Situação | Exemplo | Mensagem |
+|---|---|---|
+| falta `;` | `x = 3 + 4` na linha anterior | `esperado ';', encontrado 'escreva'` |
+| falta `}` | bloco sem fechar | `esperado '}', encontrado fim do arquivo` |
+| expressão incompleta | `x = 3 + ;` | `esperado expressao, encontrado ';'` |
+| comando inválido | `3 = x;` | `esperado comando, encontrado '3'` |
+| `senao` solto | `senao { ... }` sem `se` antes | `esperado comando, encontrado 'senao'` |
+| sem cabeçalho | arquivo começa com `inteiro x;` | `esperado 'programa', encontrado 'inteiro'` |
+| parêntese aberto | `se (x > 0 {` | `esperado ')', encontrado '{'` |
+| reservada como nome | `inteiro senao;` | `esperado identificador, encontrado 'senao'` |
+
+Quando falta o `;`, o erro aponta o token seguinte, que muitas vezes está na linha de baixo. Nesse caso, olhe o fim da linha anterior.
 
 ## 12. Regra semântica
 
-A preencher
+O semântico ([`src/semantico.c`](src/semantico.c)) percorre a árvore na ordem do texto e monta a tabela de símbolos (nome, tipo e linha da declaração). São duas regras:
+
+1. **Variável não declarada.** Toda variável usada em atribuição, `leia` ou expressão precisa ter sido declarada antes, no texto.
+2. **Variável declarada duas vezes.** Vale mesmo se o tipo for diferente.
+
+Ao contrário do sintático, o semântico lista todos os erros antes de parar (código 4). Isso funciona porque a árvore já está completa e um erro não atrapalha a verificação do resto.
+
+O programa abaixo é sintaticamente válido (passa no `--arvore`), mas é rejeitado:
+
+```
+programa teste {
+    inteiro x;
+    x = 10;
+    y = x * 2;
+}
+```
+
+```
+[ERRO SEMANTICO] linha 4, coluna 5: variavel 'y' nao declarada
+```
+
+Com `inteiro x, y;` na linha 2 ([`testes/semantico/05_valido.sir`](testes/semantico/05_valido.sir)) ele passa e imprime `y = 20`.
+
+A tabela é uma só para o programa inteiro, sem escopo por bloco: uma variável declarada dentro de um `se` continua visível depois dele.
 
 ## 13. Execução
 
-A preencher
+O resultado final é a execução do programa. O interpretador ([`src/interpretador.c`](src/interpretador.c)) percorre a mesma árvore e guarda os valores na tabela de símbolos que o semântico montou.
+
+- `inteiro` guarda só a parte inteira. `a = 9.9;` com `a` inteiro guarda 9 (corta para zero, como em C).
+- Operação entre dois inteiros dá inteiro: `7 / 2` é 3. Se um dos lados for real, o resultado é real: `7.0 / 2` é 3.5.
+- `%` trabalha com inteiros. Se receber um real, corta a parte decimal antes.
+- `escreva` imprime os itens colados, sem espaço entre eles, e pula linha no final. Reais saem com duas casas (`7.50`).
+- `leia` lê um número do teclado. Se a entrada não for número, ou acabar, dá erro de execução.
+- `e` e `ou` param assim que sabem a resposta (curto-circuito).
+- Variáveis começam valendo 0.
+
+Erros de execução saem com código 5:
+
+```
+[ERRO EXECUCAO] linha 4, coluna 12: divisao por zero
+[ERRO EXECUCAO] linha 4, coluna 10: valor invalido na leitura
+```
+
+Exemplo, com `exemplos/04_fatorial.sir`:
+
+```
+$ ./sirius.exe exemplos/04_fatorial.sir
+Digite n: 
+5
+Fatorial = 120
+```
+
+O modo `--etapas` mostra tudo em sequência: código original, pré-processado, tokens, árvore, resultado do semântico (com as variáveis declaradas) e a execução.

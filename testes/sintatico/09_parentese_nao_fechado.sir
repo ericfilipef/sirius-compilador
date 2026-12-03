@@ -1,0 +1,6 @@
+programa teste {
+    inteiro x;
+    se (x > 0 {
+        escreva("positivo");
+    }
+}

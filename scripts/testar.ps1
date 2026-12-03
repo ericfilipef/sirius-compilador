@@ -5,7 +5,7 @@ param([string]$Suite = "todas", [switch]$Gerar)
 $utf8 = [System.Text.UTF8Encoding]::new($false)
 
 # um nome errado nao pode passar como "0/0 passaram"
-$validas = "todas", "preprocessador", "lexico", "lexico/validos", "lexico/invalidos", "exemplos"
+$validas = "todas", "preprocessador", "lexico", "lexico/validos", "lexico/invalidos", "sintatico", "semantico", "execucao", "exemplos"
 if ($validas -notcontains $Suite) {
     Write-Host "Suite desconhecida: '$Suite'. Use: $($validas -join ', ')"
     exit 1
@@ -24,6 +24,9 @@ $suites = @(
     @{ Nome = "preprocessador";   Pasta = "testes\preprocessador";   Opcao = "--pre";    Exemplos = $false },
     @{ Nome = "lexico/validos";   Pasta = "testes\lexico\validos";   Opcao = "--tokens"; Exemplos = $false },
     @{ Nome = "lexico/invalidos"; Pasta = "testes\lexico\invalidos"; Opcao = "--tokens"; Exemplos = $false },
+    @{ Nome = "sintatico";        Pasta = "testes\sintatico";        Opcao = "--arvore"; Exemplos = $false },
+    @{ Nome = "semantico";        Pasta = "testes\semantico";        Opcao = "";         Exemplos = $false },
+    @{ Nome = "execucao";         Pasta = "testes\execucao";         Opcao = "";         Exemplos = $false },
     @{ Nome = "exemplos";         Pasta = "exemplos";                Opcao = "--tokens"; Exemplos = $true }
 )
 
@@ -50,7 +53,10 @@ foreach ($s in $suites) {
     Write-Host "== $($s.Nome) =="
     foreach ($a in $arquivos) {
         $rel = Resolve-Path -Relative $a.FullName
-        $saida = (& $exe $rel $s.Opcao | Out-String) -replace "`r", ""
+        # opcao vazia = modo padrao (executa); stdin vazio para o leia nao travar
+        $argumentos = @($rel)
+        if ($s.Opcao) { $argumentos += $s.Opcao }
+        $saida = ("" | & $exe @argumentos | Out-String) -replace "`r", ""
         $codigo = $LASTEXITCODE
 
         $base = $a.FullName -replace '\.sir$', ''

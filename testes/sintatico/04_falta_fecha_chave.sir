@@ -1,0 +1,6 @@
+programa teste {
+    inteiro i;
+    i = 0;
+    enquanto (i < 3) {
+        i = i + 1;
+}

@@ -1,0 +1,30 @@
+programa precedencia
+  declara inteiro x
+  atribui x
+    -
+      +
+        1
+        *
+          2
+          3
+      *
+        -
+          4
+          5
+        - (negativo)
+          6
+  se
+    ou
+      e
+        >
+          x
+          0
+        <
+          x
+          10
+      ==
+        x
+        20
+    entao
+      escreva
+        "ok"

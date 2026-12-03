@@ -1,0 +1,7 @@
+// mesmo programa do 01, agora com y declarada: passa e executa
+programa teste {
+    inteiro x, y;
+    x = 10;
+    y = x * 2;
+    escreva("y = ", y);
+}

@@ -1,0 +1,4 @@
+programa teste {
+    total = 0;
+    inteiro total;
+}

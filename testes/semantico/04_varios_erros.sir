@@ -1,0 +1,10 @@
+// todos os erros semanticos aparecem de uma vez
+programa teste {
+    inteiro i;
+    leia(n);
+    enquanto (i < limite) {
+        escreva("i = ", i, contador);
+        i = i + 1;
+    }
+    real i;
+}

@@ -1,0 +1,8 @@
+// * antes de +, parenteses mudam a ordem, menos unario
+programa precedencia {
+    inteiro x;
+    x = 1 + 2 * 3 - (4 - 5) * -6;
+    se (x > 0 e x < 10 ou x == 20) {
+        escreva("ok");
+    }
+}
