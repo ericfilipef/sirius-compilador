@@ -125,7 +125,7 @@ chcp 65001                 # para os acentos aparecerem certos no terminal
 mingw32-make               # gera sirius.exe (meta: zero warnings)
 ```
 
-Sem o `make`: `gcc -Wall -Wextra -std=c99 -o sirius.exe src/*.c`.
+Sem o `make`: `gcc -Wall -Wextra -std=c99 -o sirius.exe src/main.c src/arquivo.c src/preprocessador.c src/lexico.c src/sintatico.c src/semantico.c src/interpretador.c`.
 
 ```powershell
 .\sirius.exe exemplos\02_media.sir            # modo padrao: analisa tudo e executa o programa
